@@ -82,7 +82,7 @@
 
         /* Glossy Jelly Nail Glass Card */
         .jelly-card {
-            background: rgba(255, 255, 255, 0.86);
+            background: rgba(255, 255, 255, 0.72);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1.5px solid rgba(255, 255, 255, 0.95);
@@ -214,6 +214,15 @@
     <!-- Mobile App Shell -->
     <div class="relative z-10 w-full max-w-[460px] min-h-screen bg-pearl/90 shadow-2xl shadow-rose-dark/15 overflow-hidden sm:my-4 sm:rounded-[38px] sm:border-2 sm:border-white">
 
+        <!-- VIDEO LATAR BELAKANG YANG IKUT DI SETIAP SCROLL -->
+        <div class="fixed sm:sticky top-0 left-0 sm:left-auto w-full max-w-[460px] h-screen -mb-[100vh] pointer-events-none z-0 overflow-hidden">
+            <video id="hero-bg-video" autoplay loop muted playsinline poster="./zila.jpg" class="w-full h-full object-cover object-center opacity-85">
+                <source src="./bg-zila.mp4" type="video/mp4">
+            </video>
+            <!-- Soft Pink Overlay supaya semua teks di tiap slide tetap mudah dibaca -->
+            <div class="absolute inset-0 bg-gradient-to-b from-[#FCE4EE]/45 via-[#FFF0F6]/55 to-[#FADCE8]/65"></div>
+        </div>
+
         <!-- ANIMASI GLITTER 3D & CAT KUKU BLINK-BLINK TUMPAH (DI DALAM BINGKAI HP) -->
         <canvas id="shimmer-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-[15]"></canvas>
 
@@ -289,14 +298,7 @@
             <!-- =================================================== -->
             <!-- 2. SLIDE LATAR FOTO (PHOTO BACKGROUND SLIDE)        -->
             <!-- =================================================== -->
-            <section id="sec-hero-photo" class="story-scene relative min-h-[430px] flex flex-col justify-end overflow-hidden text-center">
-                <!-- Background Video Animasi zila.jpg -->
-                <video id="hero-bg-video" autoplay loop muted playsinline poster="./zila.jpg" class="absolute inset-0 w-full h-full object-cover object-center">
-                    <source src="./bg-zila.mp4" type="video/mp4">
-                </video>
-                <!-- Soft Pink & Pearl Overlay supaya teks tetap kebaca jelas -->
-                <div class="absolute inset-0 bg-gradient-to-b from-[#FCE4EE]/35 via-[#F7C6DA]/25 to-pearl"></div>
-
+            <section id="sec-hero-photo" class="story-scene relative min-h-[430px] flex flex-col justify-end text-center">
                 <div class="relative z-10 px-6 pt-16 pb-10">
                     <span class="inline-block px-3.5 py-1 rounded-full bg-white/85 border border-petal text-[10px] font-bold uppercase tracking-[0.2em] text-rose-dark mb-3 shadow-sm">
                         Save Our Love Story ✨

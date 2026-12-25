@@ -183,9 +183,6 @@
 </head>
 <body class="min-h-screen flex justify-center items-start">
 
-    <!-- Background Glazed Pearl & Rose Gold Sparkle Canvas -->
-    <canvas id="shimmer-canvas" class="fixed inset-0 pointer-events-none z-[1]"></canvas>
-
     <!-- Toast Container -->
     <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-[150] flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
 
@@ -216,6 +213,9 @@
 
     <!-- Mobile App Shell -->
     <div class="relative z-10 w-full max-w-[460px] min-h-screen bg-pearl/90 shadow-2xl shadow-rose-dark/15 overflow-hidden sm:my-4 sm:rounded-[38px] sm:border-2 sm:border-white">
+
+        <!-- ANIMASI GLITTER 3D & CAT KUKU BLINK-BLINK TUMPAH (DI DALAM BINGKAI HP) -->
+        <canvas id="shimmer-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-[15]"></canvas>
 
         <!-- ======================================================= -->
         <!-- 1. COVER SCREEN (CUTE COQUETTE & NAIL ART VIBE)         -->
@@ -284,7 +284,7 @@
         <!-- ======================================================= -->
         <!-- MAIN SCROLLABLE CONTENT                                 -->
         <!-- ======================================================= -->
-        <main id="main-content" class="pb-28">
+        <main id="main-content" class="relative z-10 pb-28">
 
             <!-- =================================================== -->
             <!-- 2. SLIDE LATAR FOTO (PHOTO BACKGROUND SLIDE)        -->
@@ -948,49 +948,164 @@
             appData = { ...EMBEDDED_DATA }; try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} fillEditor(); syncUI(); showToast("Direset.");
         });
 
-        // Pearl & Rose Gold Shimmer Sparkles Canvas
+        // 3D Glitter & Spilled Glossy Nail Polish Canvas (Inside Mobile Frame)
         (function initShimmer() {
             const canvas = document.getElementById("shimmer-canvas");
+            const parent = canvas.parentElement;
             const ctx = canvas.getContext("2d");
             let w, h;
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            function resize() { w = window.innerWidth; h = window.innerHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-            window.addEventListener("resize", resize); resize();
 
-            const dots = Array.from({ length: 38 }, () => ({
-                x: Math.random() * w, y: Math.random() * h,
-                r: Math.random() * 2.5 + 1, vy: -(Math.random() * 0.35 + 0.1),
-                a: Math.random() * 0.6 + 0.25, p: Math.random() * Math.PI * 2
-            }));
-            const stars = Array.from({ length: 16 }, () => ({
-                x: Math.random() * w, y: Math.random() * h,
-                s: Math.random() * 7 + 4, l: Math.random() * 100, m: 90 + Math.random() * 50
+            function resize() {
+                w = parent.clientWidth || 420;
+                h = parent.clientHeight || window.innerHeight;
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener("resize", resize);
+            if (window.ResizeObserver) new ResizeObserver(resize).observe(parent);
+            resize();
+
+            const glitterColors = [
+                "#FF85B3", "#FFB3D1", "#FFFFFF", "#F4C2C2", "#E57EA3", "#FFD6E7", "#D49A89"
+            ];
+
+            // 3D Tumbling Glitter Flakes
+            const glitters = Array.from({ length: 55 }, () => {
+                const depth = Math.random() * 0.8 + 0.4;
+                return {
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    size: (Math.random() * 5 + 3) * depth,
+                    vx: (Math.random() - 0.5) * 0.6,
+                    vy: (Math.random() * 0.9 + 0.35) * depth,
+                    rot: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.08,
+                    flip: Math.random() * Math.PI * 2,
+                    flipSpeed: Math.random() * 0.09 + 0.03,
+                    color: glitterColors[Math.floor(Math.random() * glitterColors.length)],
+                    depth
+                };
+            });
+
+            // Spilled Glossy Nail Polish Drops (Tetesan Cat Kuku Mengilap)
+            const drips = Array.from({ length: 9 }, (_, i) => ({
+                x: (w / 9) * i + Math.random() * 25,
+                y: -Math.random() * 200,
+                r: Math.random() * 10 + 7,
+                len: Math.random() * 45 + 30,
+                speed: Math.random() * 0.45 + 0.25,
+                hue: i % 2 === 0 ? "#FF7EB3" : "#F5A7C6"
             }));
 
-            function loop(t) {
+            // Twinkling Blink-Blink Star Sparkles
+            const stars = Array.from({ length: 24 }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                s: Math.random() * 9 + 5,
+                life: Math.random() * 100,
+                max: 70 + Math.random() * 60
+            }));
+
+            function drawDrip(d) {
+                const grad = ctx.createRadialGradient(
+                    d.x - d.r * 0.3, d.y - d.r * 0.3, d.r * 0.1,
+                    d.x, d.y, d.r
+                );
+                grad.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+                grad.addColorStop(0.35, d.hue);
+                grad.addColorStop(1, "rgba(158, 61, 99, 0.35)");
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(d.x - d.r * 0.35, d.y - d.len);
+                ctx.quadraticCurveTo(d.x - d.r * 0.2, d.y - d.r, d.x - d.r * 0.85, d.y);
+                ctx.arc(d.x, d.y, d.r * 0.85, Math.PI, 0, true);
+                ctx.quadraticCurveTo(d.x + d.r * 0.2, d.y - d.r, d.x + d.r * 0.35, d.y - d.len);
+                ctx.closePath();
+                ctx.globalAlpha = 0.52;
+                ctx.fillStyle = grad;
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.globalAlpha = 0.85;
+                ctx.fillStyle = "#FFFFFF";
+                ctx.ellipse(d.x - d.r * 0.28, d.y - d.r * 0.15, d.r * 0.22, d.r * 0.36, -0.4, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function loop() {
                 ctx.clearRect(0, 0, w, h);
-                dots.forEach((d) => {
-                    d.y += d.vy; d.x += Math.sin(t * 0.001 + d.p) * 0.2;
-                    if (d.y < -10) { d.y = h + 10; d.x = Math.random() * w; }
-                    ctx.beginPath();
-                    ctx.fillStyle = `rgba(255, 255, 255, ${d.a * (0.6 + 0.4 * Math.sin(t * 0.004 + d.p))})`;
-                    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-                    ctx.fill();
+
+                drips.forEach((d) => {
+                    d.y += d.speed;
+                    if (d.y - d.len > h + 40) {
+                        d.y = -40;
+                        d.x = Math.random() * w;
+                    }
+                    drawDrip(d);
                 });
+
+                glitters.forEach((g) => {
+                    g.y += g.vy;
+                    g.x += g.vx + Math.sin(g.flip) * 0.25;
+                    g.rot += g.rotSpeed;
+                    g.flip += g.flipSpeed;
+
+                    if (g.y > h + 15) { g.y = -15; g.x = Math.random() * w; }
+                    if (g.x < -15) g.x = w + 15;
+                    if (g.x > w + 15) g.x = -15;
+
+                    const scaleX = Math.cos(g.flip);
+                    const shine = Math.abs(scaleX);
+
+                    ctx.save();
+                    ctx.translate(g.x, g.y);
+                    ctx.rotate(g.rot);
+                    ctx.scale(scaleX, 1);
+                    ctx.globalAlpha = 0.35 + shine * 0.6;
+                    ctx.fillStyle = shine > 0.78 ? "#FFFFFF" : g.color;
+
+                    ctx.beginPath();
+                    ctx.moveTo(0, -g.size);
+                    ctx.lineTo(g.size * 0.65, 0);
+                    ctx.lineTo(0, g.size);
+                    ctx.lineTo(-g.size * 0.65, 0);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+                });
+
                 stars.forEach((st) => {
-                    st.l++; if (st.l > st.m) { st.l = 0; st.x = Math.random() * w; st.y = Math.random() * h; }
-                    const k = Math.sin((st.l / st.m) * Math.PI);
+                    st.life++;
+                    if (st.life > st.max) {
+                        st.life = 0;
+                        st.x = Math.random() * w;
+                        st.y = Math.random() * h;
+                    }
+                    const k = Math.sin((st.life / st.max) * Math.PI);
                     const sz = st.s * k;
-                    if (sz < 0.3) return;
-                    ctx.save(); ctx.translate(st.x, st.y); ctx.fillStyle = `rgba(229, 126, 163, ${k * 0.75})`;
+                    if (sz < 0.4) return;
+
+                    ctx.save();
+                    ctx.translate(st.x, st.y);
+                    ctx.globalAlpha = k * 0.95;
+                    ctx.fillStyle = "#FFFFFF";
+                    ctx.shadowColor = "#FF85B3";
+                    ctx.shadowBlur = 8;
                     ctx.beginPath();
                     for (let i = 0; i < 8; i++) {
-                        const rad = i % 2 === 0 ? sz : sz * 0.22;
+                        const rad = i % 2 === 0 ? sz : sz * 0.2;
                         const ang = (i * Math.PI) / 4;
                         i === 0 ? ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad) : ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
                     }
-                    ctx.closePath(); ctx.fill(); ctx.restore();
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
                 });
+
                 requestAnimationFrame(loop);
             }
             requestAnimationFrame(loop);

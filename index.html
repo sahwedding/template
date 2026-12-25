@@ -47,7 +47,6 @@
                     animation: {
                         'float-cute': 'floatCute 4.5s ease-in-out infinite',
                         'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
-                        'ken-burns': 'kenBurns 20s ease-in-out infinite alternate',
                     },
                     keyframes: {
                         floatCute: {
@@ -57,10 +56,6 @@
                         pulseSoft: {
                             '0%, 100%': { opacity: '0.92', transform: 'scale(1)' },
                             '50%': { opacity: '1', transform: 'scale(1.03)' },
-                        },
-                        kenBurns: {
-                            '0%': { transform: 'scale(1)' },
-                            '100%': { transform: 'scale(1.07)' },
                         }
                     }
                 }
@@ -80,7 +75,6 @@
             overflow-x: hidden;
         }
 
-        /* Glossy Jelly Nail Glass Card */
         .jelly-card {
             background: rgba(255, 255, 255, 0.72);
             backdrop-filter: blur(12px);
@@ -121,9 +115,7 @@
         .eq-playing span:nth-child(3) { animation: eqBar 0.9s ease-in-out infinite 0.4s; }
     </style>
 
-    <!-- =========================================================== -->
     <!-- EMBEDDED CONFIGURATION JSON (EDITABLE & EXPORTABLE FOR GITHUB) -->
-    <!-- =========================================================== -->
     <script id="embedded-config-json" type="application/json">
 {
   "brideShort": "Salsa",
@@ -141,6 +133,7 @@
   "venueName": "Blush Garden Hall",
   "venueAddress": "Jl. Melati Indah No. 12, Jakarta Selatan",
   "mapsUrl": "https://maps.google.com",
+  "coverImageUrl": "",
   "heroBgUrl": "./foto-bg.jpg",
   "story1Date": "2024 • First Meet",
   "story1Title": "Awal Ketemu Lucu ✨",
@@ -219,16 +212,13 @@
             <video id="hero-bg-video" autoplay loop muted playsinline poster="./zila.jpg" class="w-full h-full object-cover object-center opacity-85">
                 <source src="./bg-zila.mp4" type="video/mp4">
             </video>
-            <!-- Soft Pink Overlay supaya semua teks di tiap slide tetap mudah dibaca -->
             <div class="absolute inset-0 bg-gradient-to-b from-[#FCE4EE]/45 via-[#FFF0F6]/55 to-[#FADCE8]/65"></div>
         </div>
 
         <!-- ANIMASI GLITTER 3D & CAT KUKU BLINK-BLINK TUMPAH (DI DALAM BINGKAI HP) -->
         <canvas id="shimmer-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-[15]"></canvas>
 
-        <!-- ======================================================= -->
-        <!-- 1. COVER SCREEN (CUTE COQUETTE & NAIL ART VIBE)         -->
-        <!-- ======================================================= -->
+        <!-- 1. COVER SCREEN -->
         <section id="cover-screen" class="fixed sm:absolute inset-0 z-50 bg-gradient-to-b from-[#FFE6F0] via-[#FFF7FA] to-[#FADCE8] flex flex-col items-center justify-between px-6 py-10 text-center overflow-hidden">
             <div class="relative z-10 flex flex-col items-center justify-between h-full w-full max-w-sm mx-auto">
                 <div>
@@ -237,22 +227,20 @@
                     </span>
                 </div>
 
-                <!-- Minimalist Cute Nail Art & Ring SVG -->
+                <!-- Cover Image / Emblem -->
                 <div class="my-auto py-4 flex flex-col items-center">
-                    <div class="relative w-52 h-52 rounded-full bg-gradient-to-br from-white via-blush to-petal/80 border-2 border-white shadow-xl shadow-rose-dark/15 flex items-center justify-center animate-float-cute">
-                        <!-- Glossy Bow & Sparkle Nail Emblem -->
-                        <svg viewBox="0 0 180 180" class="w-40 h-40" fill="none">
-                            <!-- Soft aura -->
+                    <div class="relative w-52 h-52 rounded-full bg-gradient-to-br from-white via-blush to-petal/80 border-4 border-white shadow-xl shadow-rose-dark/15 flex items-center justify-center overflow-hidden animate-float-cute">
+                        <!-- Custom Uploaded Cover Photo -->
+                        <img id="cover-front-img" src="" alt="Cover Depan" class="w-full h-full object-cover hidden">
+
+                        <!-- Default SVG Bow & Glossy Nail Emblem -->
+                        <svg id="cover-default-svg" viewBox="0 0 180 180" class="w-40 h-40" fill="none">
                             <circle cx="90" cy="90" r="68" fill="#FFF" fill-opacity="0.65"/>
-                            <!-- Minimalist Cute Bow -->
                             <path d="M90 58 C72 34, 42 40, 48 64 C52 78, 76 72, 90 66 C104 72, 128 78, 132 64 C138 40, 108 34, 90 58 Z" fill="#F4A6C1" stroke="#9E3D63" stroke-width="2" stroke-linejoin="round"/>
                             <path d="M84 68 L70 96 M96 68 L110 96" stroke="#9E3D63" stroke-width="2.2" stroke-linecap="round"/>
                             <circle cx="90" cy="64" r="6" fill="#FFEBF2" stroke="#9E3D63" stroke-width="2"/>
-                            <!-- Almond Glossy Nail Shape Silhouette -->
                             <rect x="64" y="92" width="52" height="62" rx="26" fill="url(#nailGloss)" stroke="#D49A89" stroke-width="2"/>
-                            <!-- Gloss Highlight -->
                             <path d="M77 110 C77 104, 83 100, 90 100" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
-                            <!-- Cute Diamond Ring Dot -->
                             <path d="M90 120 L94 128 L102 132 L94 136 L90 144 L86 136 L78 132 L86 128 Z" fill="#FFF" stroke="#D49A89" stroke-width="1.2"/>
                             <defs>
                                 <linearGradient id="nailGloss" x1="64" y1="92" x2="116" y2="154" gradientUnits="userSpaceOnUse">
@@ -290,14 +278,10 @@
             </div>
         </section>
 
-        <!-- ======================================================= -->
-        <!-- MAIN SCROLLABLE CONTENT                                 -->
-        <!-- ======================================================= -->
+        <!-- MAIN SCROLLABLE CONTENT -->
         <main id="main-content" class="relative z-10 pb-28">
 
-            <!-- =================================================== -->
-            <!-- 2. SLIDE LATAR FOTO (PHOTO BACKGROUND SLIDE)        -->
-            <!-- =================================================== -->
+            <!-- 2. HERO QUOTE -->
             <section id="sec-hero-photo" class="story-scene relative min-h-[430px] flex flex-col justify-end text-center">
                 <div class="relative z-10 px-6 pt-16 pb-10">
                     <span class="inline-block px-3.5 py-1 rounded-full bg-white/85 border border-petal text-[10px] font-bold uppercase tracking-[0.2em] text-rose-dark mb-3 shadow-sm">
@@ -310,20 +294,7 @@
                 </div>
             </section>
 
-                <div class="relative z-10 px-6 pt-16 pb-10">
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/80 border border-petal text-[10px] font-bold uppercase tracking-[0.2em] text-rose-dark mb-3 shadow-sm">
-                        Save Our Love Story ✨
-                    </span>
-                    <p class="font-script text-3xl text-ink mb-2">“And suddenly, all the love songs were about you.”</p>
-                    <p class="text-xs text-ink/85 leading-relaxed max-w-xs mx-auto font-medium">
-                        With love &amp; joy, we invite you to celebrate the prettiest chapter of our lives.
-                    </p>
-                </div>
-            </section>
-
-            <!-- =================================================== -->
-            <!-- 3. PROFIL MEMPELAI                                  -->
-            <!-- =================================================== -->
+            <!-- 3. PROFIL MEMPELAI -->
             <section id="sec-mempelai" class="story-scene px-6 py-8">
                 <div class="text-center mb-6">
                     <p class="font-script text-3xl text-berry leading-none">Meet The Couple</p>
@@ -351,9 +322,7 @@
                 </div>
             </section>
 
-            <!-- =================================================== -->
-            <!-- 4. LOVE STORY                                       -->
-            <!-- =================================================== -->
+            <!-- 4. LOVE STORY -->
             <section id="sec-kisah" class="story-scene px-6 py-6">
                 <div class="text-center mb-5">
                     <p class="font-script text-3xl text-berry leading-none">Our Journey</p>
@@ -388,9 +357,7 @@
                 </div>
             </section>
 
-            <!-- =================================================== -->
-            <!-- 5. SAVE THE DATE & COUNTDOWN                        -->
-            <!-- =================================================== -->
+            <!-- 5. SAVE THE DATE & COUNTDOWN -->
             <section id="sec-acara" class="story-scene px-6 py-6 text-center">
                 <div class="jelly-card rounded-[32px] p-6 mb-5">
                     <p class="font-script text-4xl text-berry mb-1">Save The Date</p>
@@ -442,9 +409,7 @@
                 </div>
             </section>
 
-            <!-- =================================================== -->
-            <!-- 6. WEDDING GIFT (AMPLOP DIGITAL)                    -->
-            <!-- =================================================== -->
+            <!-- 6. WEDDING GIFT -->
             <section id="sec-hadiah" class="story-scene px-6 py-4 text-center">
                 <p class="font-script text-3xl text-berry leading-none">Wedding Gift</p>
                 <h2 class="font-serif font-bold text-2xl text-ink mt-1 mb-2">Kirim Tanda Kasih</h2>
@@ -478,9 +443,7 @@
                 </div>
             </section>
 
-            <!-- =================================================== -->
-            <!-- 7. RSVP & WISHES                                    -->
-            <!-- =================================================== -->
+            <!-- 7. RSVP & WISHES -->
             <section id="sec-rsvp" class="story-scene px-6 py-8">
                 <div class="text-center mb-5">
                     <p class="font-script text-3xl text-berry leading-none">RSVP &amp; Wishes</p>
@@ -517,7 +480,6 @@
                     <strong class="text-ink"><span data-bind="brideShort">Salsa</span> &amp; <span data-bind="groomShort">Raka</span></strong>
                 </p>
 
-                <!-- Vendor Branding Badge -->
                 <div class="pt-4 border-t border-petal">
                     <div class="inline-flex flex-col items-center jelly-card rounded-2xl px-5 py-3">
                         <p class="font-serif font-bold text-xs tracking-[0.18em] text-ink uppercase">S.A.H WEDDING</p>
@@ -570,21 +532,45 @@
             </div>
         </div>
 
-        <!-- MODAL 1: ADMIN SEBAR TAMU -->
+        <!-- MODAL 1: ADMIN SEBAR TAMU (SATUAN & BANYAK TAMU / BULK) -->
         <div id="guest-generator-modal" class="fixed inset-0 z-[105] bg-ink/60 backdrop-blur-xs items-end sm:items-center justify-center p-0 sm:p-4 hidden">
             <div class="bg-pearl w-full max-w-md max-h-[90vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
                 <div class="px-5 py-4 bg-berry text-white flex items-center justify-between">
                     <h3 class="font-serif font-bold text-xl">Admin Sebar Tamu</h3>
                     <button id="btn-close-guest-gen" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
                 </div>
-                <div class="p-5 overflow-y-auto space-y-4 text-xs">
+
+                <!-- Tab Mode -->
+                <div class="px-5 pt-3">
+                    <div class="grid grid-cols-2 gap-1.5 bg-blush p-1 rounded-2xl">
+                        <button type="button" id="tab-guest-single" class="py-2 rounded-xl text-[11px] font-bold bg-berry text-white cursor-pointer transition">1 Tamu (Satuan)</button>
+                        <button type="button" id="tab-guest-bulk" class="py-2 rounded-xl text-[11px] font-bold text-ink cursor-pointer transition">Banyak Tamu (Massal)</button>
+                    </div>
+                </div>
+
+                <!-- Panel Satuan -->
+                <div id="panel-guest-single" class="p-5 overflow-y-auto space-y-3 text-xs">
                     <input type="text" id="edit-guest-input" placeholder="Ketik nama tamu, misal: Nadia & Bestie" class="w-full bg-white border border-petal rounded-xl px-3.5 py-2.5 text-ink focus:outline-none focus:border-berry">
                     <p id="preview-guest-url" class="text-[11px] font-mono bg-white p-2.5 rounded-xl border border-petal break-all text-rose-dark">-</p>
                     <div class="grid grid-cols-2 gap-2">
                         <button type="button" id="btn-copy-guest-link" class="bg-blush text-ink font-bold py-2.5 rounded-xl cursor-pointer">Salin Link</button>
                         <button type="button" id="btn-copy-wa-invite" class="bg-berry text-white font-bold py-2.5 rounded-xl cursor-pointer">Salin Teks WA</button>
                     </div>
-                    <div id="guest-history-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+                    <div class="pt-2">
+                        <p class="font-bold text-rose-dark uppercase text-[10px] mb-1.5">Riwayat Tamu</p>
+                        <div id="guest-history-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+                    </div>
+                </div>
+
+                <!-- Panel Banyak Tamu (Bulk) -->
+                <div id="panel-guest-bulk" class="p-5 overflow-y-auto space-y-3 text-xs hidden">
+                    <p class="text-[11px] text-muted">Masukkan daftar nama tamu (<strong>1 nama per baris</strong>):</p>
+                    <textarea id="bulk-guest-textarea" rows="4" placeholder="Nadia & Bestie&#10;Rizki Pratama&#10;Bpk. Hendra Sekeluarga" class="w-full bg-white border border-petal rounded-xl px-3.5 py-2.5 text-ink focus:outline-none focus:border-berry"></textarea>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="btn-generate-bulk" class="bg-berry text-white font-bold py-2.5 rounded-xl cursor-pointer">Buat Semua Link</button>
+                        <button type="button" id="btn-copy-all-bulk" class="bg-blush text-ink font-bold py-2.5 rounded-xl cursor-pointer">Salin Semua Link</button>
+                    </div>
+                    <div id="bulk-guest-results" class="space-y-2 max-h-56 overflow-y-auto"></div>
                 </div>
             </div>
         </div>
@@ -598,6 +584,7 @@
                 </div>
 
                 <div class="p-5 overflow-y-auto space-y-4 text-xs">
+                    <!-- Export / Import -->
                     <div class="bg-gradient-to-br from-ink to-rose-dark text-white rounded-2xl p-4 space-y-2">
                         <button type="button" id="btn-export-github-html" class="w-full bg-white text-ink font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
                             <i data-lucide="download-cloud" class="w-4 h-4"></i>
@@ -609,32 +596,78 @@
                         </div>
                     </div>
 
-                    <div class="space-y-2">
-                        <p class="font-bold text-rose-dark uppercase text-[10px]">Foto Latar Slide</p>
-                        <input type="text" data-edit-field="heroBgUrl" placeholder="./foto-bg.jpg" class="w-full bg-white border border-petal rounded-xl px-3 py-2 font-mono">
+                    <!-- UPLOAD COVER DEPAN -->
+                    <div class="bg-white border border-petal rounded-2xl p-3.5 space-y-2">
+                        <p class="font-bold text-rose-dark uppercase text-[10px]">Foto Cover Depan</p>
+                        <div class="flex items-center gap-3">
+                            <img id="preview-cover-admin" src="" alt="Preview" class="w-12 h-12 rounded-full object-cover border border-petal bg-blush hidden">
+                            <div class="flex-1 flex flex-wrap gap-2">
+                                <label class="bg-berry text-white font-semibold px-3 py-2 rounded-xl cursor-pointer inline-flex items-center gap-1.5">
+                                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                    <span>Upload Foto</span>
+                                    <input type="file" id="input-upload-cover" accept="image/*" class="hidden">
+                                </label>
+                                <button type="button" id="btn-clear-cover" class="bg-blush text-ink font-semibold px-3 py-2 rounded-xl cursor-pointer">Pakai Pita SVG</button>
+                            </div>
+                        </div>
+                        <input type="text" data-edit-field="coverImageUrl" placeholder="Atau tempel URL / ./cover.jpg" class="w-full bg-pearl border border-petal rounded-xl px-3 py-2 font-mono text-[11px]">
                     </div>
 
-                    <div class="grid grid-cols-2 gap-2">
-                        <input type="text" data-edit-field="brideShort" placeholder="Panggilan Wanita" class="bg-white border border-petal rounded-xl px-3 py-2">
-                        <input type="text" data-edit-field="groomShort" placeholder="Panggilan Pria" class="bg-white border border-petal rounded-xl px-3 py-2">
-                        <input type="text" data-edit-field="brideFull" placeholder="Nama Lengkap Wanita" class="bg-white border border-petal rounded-xl px-3 py-2">
-                        <input type="text" data-edit-field="groomFull" placeholder="Nama Lengkap Pria" class="bg-white border border-petal rounded-xl px-3 py-2">
-                        <input type="text" data-edit-field="brideFather" placeholder="Ayah Wanita" class="bg-white border border-petal rounded-xl px-3 py-2">
-                        <input type="text" data-edit-field="brideMother" placeholder="Ibu Wanita" class="bg-white border border-petal rounded-xl px-3 py-2">
-                        <input type="text" data-edit-field="groomFather" placeholder="Ayah Pria" class="bg-white border border-petal rounded-xl px-3 py-2">
-                        <input type="text" data-edit-field="groomMother" placeholder="Ibu Pria" class="bg-white border border-petal rounded-xl px-3 py-2">
+                    <!-- Identitas Mempelai -->
+                    <div class="space-y-2">
+                        <p class="font-bold text-rose-dark uppercase text-[10px]">Data Mempelai</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" data-edit-field="brideShort" placeholder="Panggilan Wanita" class="bg-white border border-petal rounded-xl px-3 py-2">
+                            <input type="text" data-edit-field="groomShort" placeholder="Panggilan Pria" class="bg-white border border-petal rounded-xl px-3 py-2">
+                            <input type="text" data-edit-field="brideFull" placeholder="Nama Lengkap Wanita" class="bg-white border border-petal rounded-xl px-3 py-2">
+                            <input type="text" data-edit-field="groomFull" placeholder="Nama Lengkap Pria" class="bg-white border border-petal rounded-xl px-3 py-2">
+                            <input type="text" data-edit-field="brideFather" placeholder="Ayah Wanita" class="bg-white border border-petal rounded-xl px-3 py-2">
+                            <input type="text" data-edit-field="brideMother" placeholder="Ibu Wanita" class="bg-white border border-petal rounded-xl px-3 py-2">
+                            <input type="text" data-edit-field="groomFather" placeholder="Ayah Pria" class="bg-white border border-petal rounded-xl px-3 py-2">
+                            <input type="text" data-edit-field="groomMother" placeholder="Ibu Pria" class="bg-white border border-petal rounded-xl px-3 py-2">
+                        </div>
                     </div>
 
+                    <!-- Acara -->
                     <div class="space-y-2">
-                        <p class="font-bold text-rose-dark uppercase text-[10px]">Acara &amp; Musik</p>
+                        <p class="font-bold text-rose-dark uppercase text-[10px]">Waktu &amp; Lokasi Acara</p>
                         <input type="datetime-local" id="edit-iso-date" class="w-full bg-white border border-petal rounded-xl px-3 py-2">
                         <input type="text" data-edit-field="dateFormatted" placeholder="Hari & Tanggal" class="w-full bg-white border border-petal rounded-xl px-3 py-2">
                         <input type="text" data-edit-field="venueName" placeholder="Nama Tempat" class="w-full bg-white border border-petal rounded-xl px-3 py-2">
                         <input type="text" data-edit-field="venueAddress" placeholder="Alamat" class="w-full bg-white border border-petal rounded-xl px-3 py-2">
                         <input type="url" data-edit-field="mapsUrl" placeholder="Link Google Maps" class="w-full bg-white border border-petal rounded-xl px-3 py-2">
-                        <input type="text" data-edit-field="mp3Url" placeholder="Path MP3: ./musik.mp3" class="w-full bg-white border border-petal rounded-xl px-3 py-2 font-mono">
                     </div>
 
+                    <!-- MUSIK (MP3 ATAU YOUTUBE + PILIH DURASI) -->
+                    <div class="bg-white border border-petal rounded-2xl p-3.5 space-y-2.5">
+                        <p class="font-bold text-rose-dark uppercase text-[10px]">Musik Latar &amp; Durasi</p>
+                        <select id="edit-audio-source" class="w-full bg-pearl border border-petal rounded-xl px-3 py-2 font-semibold">
+                            <option value="mp3">File MP3 Lokal (./musik.mp3)</option>
+                            <option value="youtube">Link YouTube (Pilih Durasi Mulai – Selesai)</option>
+                        </select>
+                        <div id="audio-mp3-group">
+                            <input type="text" data-edit-field="mp3Url" placeholder="Path MP3: ./musik.mp3" class="w-full bg-pearl border border-petal rounded-xl px-3 py-2 font-mono">
+                        </div>
+                        <div id="audio-yt-group" class="space-y-2 hidden">
+                            <input type="url" id="edit-youtube-url" data-edit-field="youtubeUrl" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-pearl border border-petal rounded-xl px-3 py-2 font-mono text-[11px]">
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="text-[10px] text-muted block mb-0.5">Mulai (detik)</label>
+                                    <input type="number" min="0" id="edit-audio-start" class="w-full bg-pearl border border-petal rounded-xl px-3 py-2 font-mono">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] text-muted block mb-0.5">Selesai (detik)</label>
+                                    <input type="number" min="1" id="edit-audio-end" class="w-full bg-pearl border border-petal rounded-xl px-3 py-2 font-mono">
+                                </div>
+                            </div>
+                        </div>
+                        <label class="inline-flex items-center gap-2 text-[11px] font-medium cursor-pointer">
+                            <input type="checkbox" id="edit-audio-loop" class="accent-berry w-4 h-4">
+                            <span>Ulangi terus (Loop)</span>
+                        </label>
+                    </div>
+
+                    <!-- Bank & Kado -->
                     <div class="grid grid-cols-2 gap-2">
                         <input type="text" data-edit-field="bankName" placeholder="Bank" class="bg-white border border-petal rounded-xl px-3 py-2">
                         <input type="text" data-edit-field="bankNumber" placeholder="No. Rekening" class="bg-white border border-petal rounded-xl px-3 py-2">
@@ -642,6 +675,7 @@
                         <input type="text" data-edit-field="giftAddress" placeholder="Alamat Kado Fisik" class="bg-white border border-petal rounded-xl px-3 py-2 col-span-2">
                     </div>
 
+                    <!-- PIN -->
                     <div class="grid grid-cols-2 gap-2">
                         <input type="text" data-edit-field="adminPin" placeholder="PIN Admin Konten" class="bg-white border border-petal rounded-xl px-3 py-2 font-mono font-bold">
                         <input type="text" data-edit-field="guestAdminPin" placeholder="PIN Sebar Tamu" class="bg-white border border-petal rounded-xl px-3 py-2 font-mono font-bold">
@@ -667,9 +701,9 @@
             catch (e) { return {}; }
         }
         const EMBEDDED_DATA = getEmbeddedConfig();
-        const STORAGE_KEY = "sah_pink_nailart_draft_v1";
-        const WISHES_KEY = "sah_pink_nailart_wishes_v1";
-        const GUEST_HISTORY_KEY = "sah_pink_nailart_guests_v1";
+        const STORAGE_KEY = "sah_pink_nailart_draft_v2";
+        const WISHES_KEY = "sah_pink_nailart_wishes_v2";
+        const GUEST_HISTORY_KEY = "sah_pink_nailart_guests_v2";
         const ADMIN_ROLE_SESSION_KEY = "sah_pink_nailart_role";
 
         let appData = { ...EMBEDDED_DATA };
@@ -719,9 +753,19 @@
             document.body.removeChild(ta);
         }
 
-        // Audio MP3
+        // Audio Engine: MP3 + YouTube IFrame API (Start–End Duration & Loop)
         const audioEl = document.getElementById("html5-audio-player");
         let isPlaying = false;
+        let ytPlayer = null;
+        let ytApiReady = false;
+        let ytClipTimer = null;
+
+        function extractYouTubeId(url) {
+            if (!url) return "";
+            const m = String(url).trim().match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+            return m ? m[1] : "";
+        }
+
         function setAudioUI(play) {
             isPlaying = play;
             document.getElementById("icon-audio").classList.toggle("hidden", play);
@@ -730,14 +774,86 @@
             eq.classList.toggle("flex", play);
             eq.classList.toggle("eq-playing", play);
         }
-        function playAudio() {
-            const src = (appData.mp3Url || "./musik.mp3").trim();
-            if (!audioEl.src.endsWith(src.replace("./", ""))) audioEl.src = src;
-            audioEl.loop = appData.audioLoop !== false;
-            audioEl.play().then(() => setAudioUI(true)).catch(() => setAudioUI(false));
+
+        function stopAllAudio() {
+            audioEl.pause();
+            if (ytClipTimer) { clearInterval(ytClipTimer); ytClipTimer = null; }
+            if (ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+                try { ytPlayer.pauseVideo(); } catch (e) {}
+            }
+            setAudioUI(false);
         }
+
+        function loadYouTubeAPI(cb) {
+            if (ytApiReady && window.YT && window.YT.Player) { cb(); return; }
+            if (!document.getElementById("yt-iframe-api")) {
+                const tag = document.createElement("script");
+                tag.id = "yt-iframe-api";
+                tag.src = "https://www.youtube.com/iframe_api";
+                document.head.appendChild(tag);
+            }
+            const prev = window.onYouTubeIframeAPIReady;
+            window.onYouTubeIframeAPIReady = () => {
+                ytApiReady = true;
+                if (typeof prev === "function") prev();
+                cb();
+            };
+        }
+
+        function startYouTubeClip() {
+            const vid = appData.youtubeVideoId || extractYouTubeId(appData.youtubeUrl);
+            if (!vid) { showToast("Link YouTube belum valid."); return; }
+            const start = Math.max(0, Number(appData.audioStartSec) || 0);
+            const end = Number(appData.audioEndSec) || 0;
+            const shouldLoop = appData.audioLoop !== false;
+
+            loadYouTubeAPI(() => {
+                if (ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+                    ytPlayer.loadVideoById({ videoId: vid, startSeconds: start, endSeconds: end > start ? end : undefined });
+                    setAudioUI(true);
+                } else {
+                    ytPlayer = new YT.Player("yt-audio-player", {
+                        height: "1",
+                        width: "1",
+                        videoId: vid,
+                        playerVars: { autoplay: 1, controls: 0, start: start, end: end > start ? end : undefined, playsinline: 1 },
+                        events: {
+                            onReady: (e) => { e.target.seekTo(start, true); e.target.playVideo(); setAudioUI(true); },
+                            onStateChange: (e) => {
+                                if (e.data === YT.PlayerState.ENDED && shouldLoop) {
+                                    e.target.seekTo(start, true);
+                                    e.target.playVideo();
+                                }
+                            }
+                        }
+                    });
+                }
+                if (ytClipTimer) clearInterval(ytClipTimer);
+                if (end > start && shouldLoop) {
+                    ytClipTimer = setInterval(() => {
+                        if (ytPlayer && typeof ytPlayer.getCurrentTime === "function" && isPlaying) {
+                            if (ytPlayer.getCurrentTime() >= end) ytPlayer.seekTo(start, true);
+                        }
+                    }, 500);
+                }
+            });
+        }
+
+        function playAudio() {
+            if (appData.audioSource === "youtube") {
+                audioEl.pause();
+                startYouTubeClip();
+            } else {
+                if (ytPlayer && typeof ytPlayer.pauseVideo === "function") { try { ytPlayer.pauseVideo(); } catch (e) {} }
+                const src = (appData.mp3Url || "./musik.mp3").trim();
+                if (!audioEl.src.endsWith(src.replace("./", ""))) audioEl.src = src;
+                audioEl.loop = appData.audioLoop !== false;
+                audioEl.play().then(() => setAudioUI(true)).catch(() => setAudioUI(false));
+            }
+        }
+
         document.getElementById("btn-toggle-audio").addEventListener("click", () => {
-            if (isPlaying) { audioEl.pause(); setAudioUI(false); showToast("Musik dijeda."); }
+            if (isPlaying) { stopAllAudio(); showToast("Musik dijeda."); }
             else { playAudio(); showToast("Musik diputar."); }
         });
 
@@ -748,8 +864,21 @@
                 if (appData[k] !== undefined) el.textContent = appData[k];
             });
             document.getElementById("btn-maps").href = appData.mapsUrl || "https://maps.google.com";
-            const heroImg = document.getElementById("hero-bg-img");
-            if (heroImg && appData.heroBgUrl) { heroImg.src = appData.heroBgUrl; heroImg.style.opacity = "1"; }
+
+            // Sync Cover Depan Image vs SVG
+            const cImg = document.getElementById("cover-front-img");
+            const cSvg = document.getElementById("cover-default-svg");
+            const pAdm = document.getElementById("preview-cover-admin");
+            if (appData.coverImageUrl && appData.coverImageUrl.trim()) {
+                cImg.src = appData.coverImageUrl;
+                cImg.classList.remove("hidden");
+                cSvg.classList.add("hidden");
+                if (pAdm) { pAdm.src = appData.coverImageUrl; pAdm.classList.remove("hidden"); }
+            } else {
+                cImg.classList.add("hidden");
+                cSvg.classList.remove("hidden");
+                if (pAdm) pAdm.classList.add("hidden");
+            }
         }
 
         function updateCountdown() {
@@ -867,13 +996,16 @@
             else tapT = setTimeout(() => taps = 0, 1400);
         });
 
-        // Guest Generator
+        // Guest Generator (Satuan + Massal / Bulk)
         const gModal = document.getElementById("guest-generator-modal");
         function buildGuestUrl(n) {
             const u = new URL(window.location.href);
             ["admin", "sebar", "tamu"].forEach((k) => u.searchParams.delete(k));
             n && n.trim() ? u.searchParams.set("to", n.trim()) : u.searchParams.delete("to");
             return u.toString();
+        }
+        function buildWaText(n) {
+            return `Hai *${n}*! 🎀✨\nKamu diundang ke acara pernikahan kami:\n*${appData.brideShort} & ${appData.groomShort}*\n📅 ${appData.dateFormatted}\n📍 ${appData.venueName}\n\nCek undangan lengkapnya di sini ya:\n${buildGuestUrl(n)}\n\nCan't wait to see you! 💖`;
         }
         function openGuestGen() {
             document.getElementById("preview-guest-url").textContent = buildGuestUrl(document.getElementById("edit-guest-input").value);
@@ -883,36 +1015,92 @@
         function closeGuestGen() { gModal.classList.add("hidden"); gModal.classList.remove("flex"); }
         document.getElementById("btn-open-guest-gen").addEventListener("click", openGuestGen);
         document.getElementById("btn-close-guest-gen").addEventListener("click", closeGuestGen);
+
+        // Tabs Satuan vs Banyak Tamu
+        document.getElementById("tab-guest-single").addEventListener("click", () => {
+            document.getElementById("panel-guest-single").classList.remove("hidden");
+            document.getElementById("panel-guest-bulk").classList.add("hidden");
+            document.getElementById("tab-guest-single").classList.add("bg-berry", "text-white");
+            document.getElementById("tab-guest-bulk").classList.remove("bg-berry", "text-white");
+        });
+        document.getElementById("tab-guest-bulk").addEventListener("click", () => {
+            document.getElementById("panel-guest-bulk").classList.remove("hidden");
+            document.getElementById("panel-guest-single").classList.add("hidden");
+            document.getElementById("tab-guest-bulk").classList.add("bg-berry", "text-white");
+            document.getElementById("tab-guest-single").classList.remove("bg-berry", "text-white");
+        });
+
         document.getElementById("edit-guest-input").addEventListener("input", (e) => document.getElementById("preview-guest-url").textContent = buildGuestUrl(e.target.value));
         function saveHist(n) {
             if (!n) return;
-            guestHistory = [n, ...guestHistory.filter((x) => x !== n)].slice(0, 15);
+            guestHistory = [n, ...guestHistory.filter((x) => x !== n)].slice(0, 20);
             try { localStorage.setItem(GUEST_HISTORY_KEY, JSON.stringify(guestHistory)); } catch (e) {}
             renderGuestHist();
         }
         function renderGuestHist() {
             document.getElementById("guest-history-list").innerHTML = guestHistory.map((n) => `
-                <div class="bg-white border border-petal rounded-xl px-3 py-2 flex justify-between items-center">
+                <div class="bg-white border border-petal rounded-xl px-3 py-2 flex justify-between items-center gap-2">
                     <span class="font-semibold truncate">${escapeHTML(n)}</span>
-                    <button type="button" data-hl="${escapeHTML(n)}" class="text-berry font-bold text-[10px] cursor-pointer">Salin</button>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button type="button" data-hl="${escapeHTML(n)}" class="text-rose-dark font-bold text-[10px] cursor-pointer">Link</button>
+                        <button type="button" data-hwa="${escapeHTML(n)}" class="text-berry font-bold text-[10px] cursor-pointer">WA</button>
+                    </div>
                 </div>
             `).join("");
             document.querySelectorAll("[data-hl]").forEach((b) => b.addEventListener("click", () => copyText(buildGuestUrl(b.dataset.hl), "Link disalin!")));
+            document.querySelectorAll("[data-hwa]").forEach((b) => b.addEventListener("click", () => copyText(buildWaText(b.dataset.hwa), "Teks WA disalin!")));
         }
         document.getElementById("btn-copy-guest-link").addEventListener("click", () => {
             const n = document.getElementById("edit-guest-input").value.trim(); saveHist(n); copyText(buildGuestUrl(n), "Link disalin!");
         });
         document.getElementById("btn-copy-wa-invite").addEventListener("click", () => {
             const n = document.getElementById("edit-guest-input").value.trim() || "Bestie"; saveHist(n);
-            const txt = `Hai *${n}*! 🎀✨\nKamu diundang ke acara pernikahan kami:\n*${appData.brideShort} & ${appData.groomShort}*\n📅 ${appData.dateFormatted}\n📍 ${appData.venueName}\n\nCek undangan lengkapnya di sini ya:\n${buildGuestUrl(n)}\n\nCan't wait to see you! 💖`;
-            copyText(txt, "Teks WA disalin!");
+            copyText(buildWaText(n), "Teks WA disalin!");
+        });
+
+        // Bulk Guest Link Generator
+        let lastBulkList = [];
+        document.getElementById("btn-generate-bulk").addEventListener("click", () => {
+            const raw = document.getElementById("bulk-guest-textarea").value;
+            lastBulkList = raw.split("\n").map((s) => s.trim()).filter(Boolean);
+            const box = document.getElementById("bulk-guest-results");
+            if (!lastBulkList.length) { box.innerHTML = `<p class="text-muted text-center py-2">Isi minimal 1 nama tamu.</p>`; return; }
+            box.innerHTML = lastBulkList.map((n, i) => `
+                <div class="bg-white border border-petal rounded-xl p-2.5 flex items-center justify-between gap-2">
+                    <span class="font-semibold text-ink truncate">${escapeHTML(n)}</span>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button type="button" data-bl="${i}" class="bg-blush px-2 py-1 rounded-lg text-[10px] font-bold text-ink cursor-pointer">Link</button>
+                        <button type="button" data-bwa="${i}" class="bg-berry px-2 py-1 rounded-lg text-[10px] font-bold text-white cursor-pointer">Salin WA</button>
+                        <a href="https://wa.me/?text=${encodeURIComponent(buildWaText(n))}" target="_blank" rel="noopener" class="bg-emerald-500 px-2 py-1 rounded-lg text-[10px] font-bold text-white">Kirim</a>
+                    </div>
+                </div>
+            `).join("");
+            box.querySelectorAll("[data-bl]").forEach((b) => b.addEventListener("click", () => copyText(buildGuestUrl(lastBulkList[b.dataset.bl]), "Link disalin!")));
+            box.querySelectorAll("[data-bwa]").forEach((b) => b.addEventListener("click", () => copyText(buildWaText(lastBulkList[b.dataset.bwa]), "Teks WA disalin!")));
+            showToast(`${lastBulkList.length} link tamu siap disebar!`);
+        });
+        document.getElementById("btn-copy-all-bulk").addEventListener("click", () => {
+            if (!lastBulkList.length) { showToast("Klik 'Buat Semua Link' dulu."); return; }
+            const all = lastBulkList.map((n) => `${n}: ${buildGuestUrl(n)}`).join("\n");
+            copyText(all, "Semua link disalin!");
         });
 
         // Content Editor
         const eModal = document.getElementById("editor-modal");
+        function toggleAudioFields() {
+            const src = document.getElementById("edit-audio-source").value;
+            document.getElementById("audio-mp3-group").classList.toggle("hidden", src !== "mp3");
+            document.getElementById("audio-yt-group").classList.toggle("hidden", src !== "youtube");
+        }
         function fillEditor() {
             document.querySelectorAll("[data-edit-field]").forEach((i) => { if (appData[i.dataset.editField] !== undefined) i.value = appData[i.dataset.editField]; });
             document.getElementById("edit-iso-date").value = appData.isoDate || "2027-02-14T08:00";
+            document.getElementById("edit-audio-source").value = appData.audioSource || "mp3";
+            document.getElementById("edit-audio-start").value = appData.audioStartSec || 0;
+            document.getElementById("edit-audio-end").value = appData.audioEndSec || 120;
+            document.getElementById("edit-audio-loop").checked = appData.audioLoop !== false;
+            toggleAudioFields();
+            syncUI();
         }
         function openEditor() { fillEditor(); eModal.classList.remove("hidden"); eModal.classList.add("flex"); }
         function closeEditor() { eModal.classList.add("hidden"); eModal.classList.remove("flex"); }
@@ -922,6 +1110,34 @@
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
             closeEditor(); showToast("Pratinjau lokal disimpan!");
         });
+
+        // Upload Cover Depan Handler
+        document.getElementById("input-upload-cover").addEventListener("change", (e) => {
+            const f = e.target.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = (ev) => {
+                appData.coverImageUrl = ev.target.result;
+                fillEditor();
+                showToast("Foto cover depan dipasang!");
+            };
+            r.readAsDataURL(f);
+        });
+        document.getElementById("btn-clear-cover").addEventListener("click", () => {
+            appData.coverImageUrl = "";
+            fillEditor();
+            showToast("Kembali ke ikon pita SVG.");
+        });
+
+        // Audio Settings Listeners
+        document.getElementById("edit-audio-source").addEventListener("change", (e) => { appData.audioSource = e.target.value; toggleAudioFields(); });
+        document.getElementById("edit-youtube-url").addEventListener("input", (e) => {
+            appData.youtubeUrl = e.target.value;
+            appData.youtubeVideoId = extractYouTubeId(e.target.value);
+        });
+        document.getElementById("edit-audio-start").addEventListener("input", (e) => { appData.audioStartSec = Math.max(0, Number(e.target.value) || 0); });
+        document.getElementById("edit-audio-end").addEventListener("input", (e) => { appData.audioEndSec = Math.max(1, Number(e.target.value) || 0); });
+        document.getElementById("edit-audio-loop").addEventListener("change", (e) => { appData.audioLoop = e.target.checked; });
+
         document.querySelectorAll("[data-edit-field]").forEach((i) => i.addEventListener("input", (e) => { appData[e.target.dataset.editField] = e.target.value; syncUI(); }));
         document.getElementById("edit-iso-date").addEventListener("input", (e) => { appData.isoDate = e.target.value; updateCountdown(); });
 
@@ -981,56 +1197,33 @@
             if (window.ResizeObserver) new ResizeObserver(resize).observe(parent);
             resize();
 
-            const glitterColors = [
-                "#FF85B3", "#FFB3D1", "#FFFFFF", "#F4C2C2", "#E57EA3", "#FFD6E7", "#D49A89"
-            ];
-
-            // 3D Tumbling Glitter Flakes
+            const glitterColors = ["#FF85B3", "#FFB3D1", "#FFFFFF", "#F4C2C2", "#E57EA3", "#FFD6E7", "#D49A89"];
             const glitters = Array.from({ length: 55 }, () => {
                 const depth = Math.random() * 0.8 + 0.4;
                 return {
-                    x: Math.random() * w,
-                    y: Math.random() * h,
+                    x: Math.random() * w, y: Math.random() * h,
                     size: (Math.random() * 5 + 3) * depth,
-                    vx: (Math.random() - 0.5) * 0.6,
-                    vy: (Math.random() * 0.9 + 0.35) * depth,
-                    rot: Math.random() * Math.PI * 2,
-                    rotSpeed: (Math.random() - 0.5) * 0.08,
-                    flip: Math.random() * Math.PI * 2,
-                    flipSpeed: Math.random() * 0.09 + 0.03,
-                    color: glitterColors[Math.floor(Math.random() * glitterColors.length)],
-                    depth
+                    vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() * 0.9 + 0.35) * depth,
+                    rot: Math.random() * Math.PI * 2, rotSpeed: (Math.random() - 0.5) * 0.08,
+                    flip: Math.random() * Math.PI * 2, flipSpeed: Math.random() * 0.09 + 0.03,
+                    color: glitterColors[Math.floor(Math.random() * glitterColors.length)], depth
                 };
             });
-
-            // Spilled Glossy Nail Polish Drops (Tetesan Cat Kuku Mengilap)
             const drips = Array.from({ length: 9 }, (_, i) => ({
-                x: (w / 9) * i + Math.random() * 25,
-                y: -Math.random() * 200,
-                r: Math.random() * 10 + 7,
-                len: Math.random() * 45 + 30,
-                speed: Math.random() * 0.45 + 0.25,
-                hue: i % 2 === 0 ? "#FF7EB3" : "#F5A7C6"
+                x: (w / 9) * i + Math.random() * 25, y: -Math.random() * 200,
+                r: Math.random() * 10 + 7, len: Math.random() * 45 + 30,
+                speed: Math.random() * 0.45 + 0.25, hue: i % 2 === 0 ? "#FF7EB3" : "#F5A7C6"
             }));
-
-            // Twinkling Blink-Blink Star Sparkles
             const stars = Array.from({ length: 24 }, () => ({
-                x: Math.random() * w,
-                y: Math.random() * h,
-                s: Math.random() * 9 + 5,
-                life: Math.random() * 100,
-                max: 70 + Math.random() * 60
+                x: Math.random() * w, y: Math.random() * h,
+                s: Math.random() * 9 + 5, life: Math.random() * 100, max: 70 + Math.random() * 60
             }));
 
             function drawDrip(d) {
-                const grad = ctx.createRadialGradient(
-                    d.x - d.r * 0.3, d.y - d.r * 0.3, d.r * 0.1,
-                    d.x, d.y, d.r
-                );
+                const grad = ctx.createRadialGradient(d.x - d.r * 0.3, d.y - d.r * 0.3, d.r * 0.1, d.x, d.y, d.r);
                 grad.addColorStop(0, "rgba(255, 255, 255, 0.92)");
                 grad.addColorStop(0.35, d.hue);
                 grad.addColorStop(1, "rgba(158, 61, 99, 0.35)");
-
                 ctx.save();
                 ctx.beginPath();
                 ctx.moveTo(d.x - d.r * 0.35, d.y - d.len);
@@ -1041,7 +1234,6 @@
                 ctx.globalAlpha = 0.52;
                 ctx.fillStyle = grad;
                 ctx.fill();
-
                 ctx.beginPath();
                 ctx.globalAlpha = 0.85;
                 ctx.fillStyle = "#FFFFFF";
@@ -1052,74 +1244,24 @@
 
             function loop() {
                 ctx.clearRect(0, 0, w, h);
-
-                drips.forEach((d) => {
-                    d.y += d.speed;
-                    if (d.y - d.len > h + 40) {
-                        d.y = -40;
-                        d.x = Math.random() * w;
-                    }
-                    drawDrip(d);
-                });
-
+                drips.forEach((d) => { d.y += d.speed; if (d.y - d.len > h + 40) { d.y = -40; d.x = Math.random() * w; } drawDrip(d); });
                 glitters.forEach((g) => {
-                    g.y += g.vy;
-                    g.x += g.vx + Math.sin(g.flip) * 0.25;
-                    g.rot += g.rotSpeed;
-                    g.flip += g.flipSpeed;
-
+                    g.y += g.vy; g.x += g.vx + Math.sin(g.flip) * 0.25; g.rot += g.rotSpeed; g.flip += g.flipSpeed;
                     if (g.y > h + 15) { g.y = -15; g.x = Math.random() * w; }
-                    if (g.x < -15) g.x = w + 15;
-                    if (g.x > w + 15) g.x = -15;
-
-                    const scaleX = Math.cos(g.flip);
-                    const shine = Math.abs(scaleX);
-
-                    ctx.save();
-                    ctx.translate(g.x, g.y);
-                    ctx.rotate(g.rot);
-                    ctx.scale(scaleX, 1);
-                    ctx.globalAlpha = 0.35 + shine * 0.6;
-                    ctx.fillStyle = shine > 0.78 ? "#FFFFFF" : g.color;
-
-                    ctx.beginPath();
-                    ctx.moveTo(0, -g.size);
-                    ctx.lineTo(g.size * 0.65, 0);
-                    ctx.lineTo(0, g.size);
-                    ctx.lineTo(-g.size * 0.65, 0);
-                    ctx.closePath();
-                    ctx.fill();
-                    ctx.restore();
+                    if (g.x < -15) g.x = w + 15; if (g.x > w + 15) g.x = -15;
+                    const scaleX = Math.cos(g.flip); const shine = Math.abs(scaleX);
+                    ctx.save(); ctx.translate(g.x, g.y); ctx.rotate(g.rot); ctx.scale(scaleX, 1);
+                    ctx.globalAlpha = 0.35 + shine * 0.6; ctx.fillStyle = shine > 0.78 ? "#FFFFFF" : g.color;
+                    ctx.beginPath(); ctx.moveTo(0, -g.size); ctx.lineTo(g.size * 0.65, 0); ctx.lineTo(0, g.size); ctx.lineTo(-g.size * 0.65, 0); ctx.closePath(); ctx.fill(); ctx.restore();
                 });
-
                 stars.forEach((st) => {
-                    st.life++;
-                    if (st.life > st.max) {
-                        st.life = 0;
-                        st.x = Math.random() * w;
-                        st.y = Math.random() * h;
-                    }
-                    const k = Math.sin((st.life / st.max) * Math.PI);
-                    const sz = st.s * k;
-                    if (sz < 0.4) return;
-
-                    ctx.save();
-                    ctx.translate(st.x, st.y);
-                    ctx.globalAlpha = k * 0.95;
-                    ctx.fillStyle = "#FFFFFF";
-                    ctx.shadowColor = "#FF85B3";
-                    ctx.shadowBlur = 8;
-                    ctx.beginPath();
-                    for (let i = 0; i < 8; i++) {
-                        const rad = i % 2 === 0 ? sz : sz * 0.2;
-                        const ang = (i * Math.PI) / 4;
-                        i === 0 ? ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad) : ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
-                    }
-                    ctx.closePath();
-                    ctx.fill();
-                    ctx.restore();
+                    st.life++; if (st.life > st.max) { st.life = 0; st.x = Math.random() * w; st.y = Math.random() * h; }
+                    const k = Math.sin((st.life / st.max) * Math.PI); const sz = st.s * k; if (sz < 0.4) return;
+                    ctx.save(); ctx.translate(st.x, st.y); ctx.globalAlpha = k * 0.95; ctx.fillStyle = "#FFFFFF";
+                    ctx.shadowColor = "#FF85B3"; ctx.shadowBlur = 8; ctx.beginPath();
+                    for (let i = 0; i < 8; i++) { const rad = i % 2 === 0 ? sz : sz * 0.2; const ang = (i * Math.PI) / 4; i === 0 ? ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad) : ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad); }
+                    ctx.closePath(); ctx.fill(); ctx.restore();
                 });
-
                 requestAnimationFrame(loop);
             }
             requestAnimationFrame(loop);

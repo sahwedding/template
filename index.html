@@ -1007,6 +1007,7 @@ Bpk. Hendra Sekeluarga" class="w-full bg-white border border-petal rounded-xl px
                 btn.innerHTML = oldHtml;
             }
         });
+        document.getElementById("wish-form")?.addEventListener("submit", (e) => {
             e.preventDefault();
             const name = document.getElementById("input-wish-name").value.trim();
             const status = document.getElementById("input-wish-status").value;

@@ -128,6 +128,7 @@
     <script id="embedded-config-json" type="application/json">
 {
   "brideShort": "Vazila",
+        "rsvpId": "vazila-wanda",
   "brideFull": "Fazila Melati",
   "brideFather": "Bpk. Arjoni",
   "brideMother": "Ibu Ratna Dewi Susanti",
@@ -958,7 +959,54 @@ Bpk. Hendra Sekeluarga" class="w-full bg-white border border-petal rounded-xl px
                 }));
             }
         }
-        document.getElementById("rsvp-form").addEventListener("submit", (e) => {
+        // URL Google Apps Script Multi-Pelanggan S.A.H WEDDING
+        const RSVP_API_URL = "https://script.google.com/macros/s/AKfycbwKtFYfVjLYAfwm7gn23hTKNoZcQ69ZMG56nv7XXJMp_feE0PYBW4cJ1UhRb9nJ4Pf-/exec";
+
+        // Ambil ucapan dari Google Sheet sesuai rsvpId pelanggan
+        async function loadWishesFromServer() {
+            const clientId = (appData.rsvpId || "vazila-wanda").trim();
+            try {
+                const res = await fetch(`${RSVP_API_URL}?id=${encodeURIComponent(clientId)}`);
+                const data = await res.json();
+                if (Array.isArray(data)) {
+                    wishesList = data;
+                    renderWishes();
+                }
+            } catch (e) {
+                console.log("Gagal memuat ucapan dari server.");
+            }
+        }
+
+        // Kirim ucapan ke Google Sheet (aktif di semua device)
+        document.getElementById("rsvp-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const name = document.getElementById("input-wish-name").value.trim();
+            const status = document.getElementById("input-wish-status").value;
+            const message = document.getElementById("input-wish-message").value.trim();
+            if (!name || !message) return;
+
+            const clientId = (appData.rsvpId || "vazila-wanda").trim();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const oldHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.textContent = "Mengirim...";
+
+            try {
+                await fetch(RSVP_API_URL, {
+                    method: "POST",
+                    body: JSON.stringify({ clientId, name, status, message })
+                });
+                wishesList.unshift({ name, status, message, time: "Baru saja" });
+                renderWishes();
+                document.getElementById("input-wish-message").value = "";
+                showToast("Ucapan terkirim & tersimpan! 💖");
+            } catch (err) {
+                showToast("Gagal mengirim, coba lagi.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = oldHtml;
+            }
+        });
             e.preventDefault();
             const name = document.getElementById("input-wish-name").value.trim();
             const status = document.getElementById("input-wish-status").value;
@@ -1293,7 +1341,9 @@ Bpk. Hendra Sekeluarga" class="w-full bg-white border border-petal rounded-xl px
             lucide.createIcons();
             const g = urlParams.get("to") || urlParams.get("kepada");
             if (g) { document.getElementById("guest-name-display").textContent = g; document.getElementById("input-wish-name").value = g; }
-            syncUI(); updateCountdown(); renderWishes(); triggerReveal();
+            syncUI(); updateCountdown(); renderWishes();
+            loadWishesFromServer();
+            triggerReveal();
             const sr = sessionStorage.getItem(ADMIN_ROLE_SESSION_KEY);
             if (sr === "content" || sr === "guest") activateRole(sr, false);
             else if (isContentAdminReq) showPin("content");
